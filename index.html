@@ -1,0 +1,3641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FINORA — Your Money, In Perspective.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #F5EEE7;
+      --bg-secondary: #EDE3DA;
+      --accent: #D6A5A0;
+      --accent-hover: #C9918B;
+      --accent-soft: rgba(214, 165, 160, 0.22);
+      --dark-primary: #382820;
+      --dark-hover: #4A362C;
+      --text-muted: #806A60;
+      --card-bg: #FFFCF9;
+      --border: #E5D8CE;
+      --success: #65866B;
+      --success-soft: rgba(101, 134, 107, 0.14);
+      --warning: #C58B46;
+      --warning-soft: rgba(197, 139, 70, 0.16);
+      --danger: #B65E58;
+      --danger-soft: rgba(182, 94, 88, 0.14);
+
+      --shadow-sm: 0 2px 8px rgba(56, 40, 32, 0.04);
+      --shadow-md: 0 8px 24px rgba(56, 40, 32, 0.07);
+      --shadow-lg: 0 18px 42px rgba(56, 40, 32, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --sidebar-width: 260px;
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--dark-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main, section, article, aside, header, div, form, table {
+      min-width: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--dark-primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--dark-primary);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       APP SHELL, SIDEBAR & HAMBURGER DRAWER
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 50;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 6px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--dark-primary);
+      color: var(--bg-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      color: var(--dark-primary);
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .drawer-close-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      place-items: center;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(56, 40, 32, 0.45);
+      z-index: 45;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      list-style: none;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      transition: background-color var(--transition), color var(--transition);
+      text-align: left;
+      min-height: 42px;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(56, 40, 32, 0.05);
+      color: var(--dark-primary);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent);
+      color: var(--dark-primary);
+      font-weight: 600;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    .sidebar-footer strong {
+      display: block;
+      color: var(--dark-primary);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    /* Mobile & Tablet Top Bar */
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 35;
+    }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Bottom Quick Navigation */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -4px 18px rgba(56, 40, 32, 0.06);
+      overflow-x: auto;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      list-style: none;
+      gap: 4px;
+      min-width: max-content;
+      padding: 0 4px;
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      min-height: 42px;
+      min-width: 62px;
+      white-space: nowrap;
+    }
+
+    .mobile-nav-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--dark-primary);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT AREA
+       ========================================================================== */
+    .main-content {
+      flex: 1;
+      padding: 28px 32px 48px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 400;
+      color: var(--dark-primary);
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .storage-banner {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      border: 1px solid var(--danger);
+      background-color: var(--danger-soft);
+      color: var(--dark-primary);
+      font-size: 0.88rem;
+    }
+
+    .storage-banner.warning {
+      border-color: var(--warning);
+      background-color: var(--warning-soft);
+    }
+
+    .storage-banner.visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       BUTTONS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.86rem;
+      min-height: 42px;
+      transition: background-color var(--transition), transform var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--dark-primary);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--dark-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-secondary);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: var(--card-bg);
+      border: 1px solid var(--success);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: var(--card-bg);
+      border: 1px solid var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      min-height: 36px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: inline-grid;
+      place-items: center;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--dark-primary);
+      border-color: var(--border);
+    }
+
+    .icon-btn.danger:hover {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      background-color: var(--bg-secondary);
+      color: var(--dark-primary);
+      border: 1px solid var(--border);
+    }
+
+    .badge-success {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .badge-accent {
+      background-color: var(--accent-soft);
+      color: var(--dark-primary);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       VIEW SECTIONS, CARDS & GRIDS
+       ========================================================================== */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeSlideIn 200ms ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 400;
+      color: var(--dark-primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-card.highlight {
+      background-color: var(--bg-secondary);
+      border-color: var(--accent);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 1.8vw, 1.62rem);
+      color: var(--dark-primary);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .kpi-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       SAVING GOALS & ACHIEVEMENTS COMPONENTS
+       ========================================================================== */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .goal-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .goal-card.completed {
+      background-color: var(--bg-secondary);
+      border-color: var(--success);
+    }
+
+    .goal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .habit-item.done-today {
+      background-color: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .badge-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .badge-card.unlocked {
+      background-color: var(--card-bg);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-card.locked {
+      opacity: 0.74;
+    }
+
+    .badge-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background-color: var(--bg-secondary);
+      color: var(--text-muted);
+    }
+
+    .badge-card.unlocked .badge-icon-box {
+      background-color: var(--accent);
+      color: var(--dark-primary);
+    }
+
+    .calendar-grid-7 {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .cal-day-header {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .cal-cell.empty {
+      background-color: transparent;
+      border-color: transparent;
+    }
+
+    .cal-cell.active-1 {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--dark-primary);
+      font-weight: 600;
+    }
+
+    .cal-cell.active-2 {
+      background-color: var(--accent);
+      border-color: var(--accent-hover);
+      color: var(--dark-primary);
+      font-weight: 700;
+    }
+
+    .cal-cell.active-3 {
+      background-color: var(--dark-primary);
+      border-color: var(--dark-primary);
+      color: var(--bg-primary);
+      font-weight: 700;
+    }
+
+    .cal-cell.missed {
+      background-color: var(--danger-soft);
+      border-color: rgba(182, 94, 88, 0.35);
+      color: var(--danger);
+    }
+
+    .cal-cell.today {
+      outline: 2px solid var(--dark-primary);
+      outline-offset: 1px;
+    }
+
+    /* ==========================================================================
+       PROGRESS BARS & CHARTS
+       ========================================================================== */
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background-color: var(--bg-secondary);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--success);
+      border-radius: var(--radius-pill);
+      transition: width 260ms ease, background-color 260ms ease;
+      width: 0%;
+    }
+
+    .progress-fill.accent { background-color: var(--accent-hover); }
+    .progress-fill.warning { background-color: var(--warning); }
+    .progress-fill.danger { background-color: var(--danger); }
+
+    .alert-strip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .alert-strip.warning {
+      display: block;
+      background-color: var(--warning-soft);
+      border: 1px solid var(--warning);
+      color: var(--dark-primary);
+    }
+
+    .alert-strip.danger {
+      display: block;
+      background-color: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--dark-primary);
+    }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cat-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .cat-bar-track {
+      height: 8px;
+      background-color: var(--bg-secondary);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: var(--radius-pill);
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .chart-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==========================================================================
+       FILTERS, FORMS & INPUTS
+       ========================================================================== */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-bar-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .date-range-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--dark-primary);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
+      color: var(--dark-primary);
+      min-height: 42px;
+      transition: border-color var(--transition);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--dark-primary);
+      outline: none;
+    }
+
+    .field-error {
+      font-size: 0.77rem;
+      color: var(--danger);
+      min-height: 15px;
+    }
+
+    /* ==========================================================================
+       TRANSACTIONS TABLE & MOBILE CARDS
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.tx-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .tx-table th {
+      padding: 11px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+    }
+
+    .tx-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    .tx-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tx-title-cell {
+      font-weight: 600;
+      color: var(--dark-primary);
+    }
+
+    .tx-note-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tx-amount {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .mobile-tx-cards {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-tx-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-tx-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mobile-tx-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      color: var(--dark-primary);
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       MODALS & TOASTS (Strict pointer-events safety)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(56, 40, 32, 0.45);
+      display: none;
+      pointer-events: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: min(520px, calc(100vw - 24px));
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--dark-primary);
+      color: var(--bg-primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--accent);
+      pointer-events: auto;
+    }
+
+    .toast.success { border-left-color: var(--success); }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.warning { border-left-color: var(--warning); }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (320px, 375px, 480px, 768px, 1024px, 1366px, 1920px+)
+       ========================================================================== */
+    @media (max-width: 1280px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-105%);
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.drawer-open {
+        transform: translateX(0);
+      }
+      .drawer-close-btn {
+        display: inline-grid;
+      }
+      .mobile-header {
+        display: flex;
+      }
+      .mobile-nav {
+        display: block;
+      }
+      .main-content {
+        padding: 20px 18px calc(84px + env(safe-area-inset-bottom));
+      }
+      .filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analytics-grid, .goals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .kpi-grid, .kpi-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .table-wrap {
+        display: none;
+      }
+      .mobile-tx-cards {
+        display: flex;
+      }
+      .form-grid-2, .achievement-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid, .kpi-grid-4, .kpi-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .topbar-actions {
+        width: 100%;
+      }
+      .topbar-actions .btn {
+        flex: 1;
+      }
+      .main-content {
+        padding: 16px 12px calc(82px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 375px) {
+      .mobile-header {
+        padding: 10px 12px;
+      }
+      .brand-title {
+        font-size: 1.15rem;
+      }
+      .brand-tagline {
+        display: none;
+      }
+      .cal-cell {
+        min-height: 28px;
+        font-size: 0.7rem;
+      }
+      .modal-box {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile & Tablet Top Header with Hamburger Button -->
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title" style="font-size:1.2rem;">FINORA</div>
+        <div class="brand-tagline">Your Money, In Perspective.</div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" data-open-expense-modal>+ Expense</button>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar & Mobile/Tablet Slide Drawer -->
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <div>
+        <div class="brand">
+          <div class="brand-left">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <div class="brand-title">FINORA</div>
+              <div class="brand-tagline">Your Money, In Perspective.</div>
+            </div>
+          </div>
+          <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close navigation menu">✕</button>
+        </div>
+
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-btn active" data-nav="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              Dashboard
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="transactions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Transactions
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="analytics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Analytics
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="budget">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              Budget
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="goals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              Saving Goals
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="achievements">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              Achievements
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Settings
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong id="sidebarStreakSummary">0-Day Active Streak</strong>
+        <span id="sidebarGoalSummary">0 Saving Goals</span> • Local Storage Active
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title" id="viewHeading">Financial Overview</h1>
+          <p class="page-subtitle" id="currentDateDisplay"></p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-secondary" data-open-goal-modal>+ New Goal</button>
+          <button type="button" class="btn btn-primary" data-open-expense-modal>+ Add Expense</button>
+        </div>
+      </div>
+
+      <div id="storageBanner" class="storage-banner" role="alert">
+        <div id="storageBannerText"></div>
+        <button type="button" class="btn btn-secondary btn-sm" id="dismissBannerBtn">Dismiss</button>
+      </div>
+
+      <!-- ==================== 1. DASHBOARD ==================== -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="kpi-grid">
+          <article class="kpi-card highlight">
+            <span class="kpi-label">Total Expenses</span>
+            <div class="kpi-value" id="kpiTotal">₹0.00</div>
+            <span class="kpi-meta">All-time outflow</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Monthly Spending</span>
+            <div class="kpi-value" id="kpiMonthly">₹0.00</div>
+            <span class="kpi-meta">Current calendar month</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Today's Expenses</span>
+            <div class="kpi-value" id="kpiToday">₹0.00</div>
+            <span class="kpi-meta">Recorded today</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Total Transactions</span>
+            <div class="kpi-value" id="kpiCount">0</div>
+            <span class="kpi-meta">Verified entries</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Average Expense</span>
+            <div class="kpi-value" id="kpiAverage">₹0.00</div>
+            <span class="kpi-meta">Per transaction</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Monthly Spending Overview</h2>
+              <span class="badge">Last 6 Months</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="dashMonthlyChart" aria-label="Monthly spending overview chart"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Monthly Budget Progress</h2>
+              <button type="button" class="btn btn-secondary btn-sm" data-nav="budget">Manage</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Spent this month</div>
+                <div style="font-family:var(--font-serif);font-size:1.45rem;" id="dashBudgetSpent">₹0.00</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.8rem;color:var(--text-muted);">Monthly limit</div>
+                <div style="font-weight:700;" id="dashBudgetLimit">₹0.00</div>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="dashBudgetFill"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-top:8px;">
+              <span id="dashBudgetPct">0% used</span>
+              <span id="dashBudgetRem">Remaining: ₹0.00</span>
+            </div>
+            <div id="dashBudgetAlert" class="alert-strip"></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Recent Transactions</h2>
+              <button type="button" class="btn btn-secondary btn-sm" data-nav="transactions">View All</button>
+            </div>
+            <div id="recentTxContainer"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Category-Wise Summary</h2>
+              <span class="badge">Share of Spend</span>
+            </div>
+            <div id="dashCategoryContainer" class="cat-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 2. TRANSACTIONS ==================== -->
+      <section id="view-transactions" class="view-section">
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Expense Ledger (<span id="filteredCountBadge">0</span>)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="exportFilteredCsvBtn">Export Filtered CSV</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearFiltersBtn">Clear Filters</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input type="search" id="filterSearch" class="input" placeholder="Search by expense title..." aria-label="Search by expense title" />
+            <select id="filterCategory" class="select" aria-label="Filter by category">
+              <option value="ALL">All Categories</option>
+            </select>
+            <select id="filterPayment" class="select" aria-label="Filter by payment method">
+              <option value="ALL">All Payment Methods</option>
+            </select>
+            <select id="filterMonth" class="select" aria-label="Filter by month">
+              <option value="ALL">All Months</option>
+              <option value="01">January</option>
+              <option value="02">February</option>
+              <option value="03">March</option>
+              <option value="04">April</option>
+              <option value="05">May</option>
+              <option value="06">June</option>
+              <option value="07">July</option>
+              <option value="08">August</option>
+              <option value="09">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+            <select id="sortBySelect" class="select" aria-label="Sort expenses">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="highest">Highest Amount</option>
+              <option value="lowest">Lowest Amount</option>
+            </select>
+          </div>
+
+          <div class="filter-bar-secondary">
+            <div class="date-range-group">
+              <label for="filterYear" style="font-size:0.8rem;color:var(--text-muted);">Year:</label>
+              <select id="filterYear" class="select" style="width:auto;min-width:110px;">
+                <option value="ALL">All Years</option>
+              </select>
+              <label for="filterDateFrom" style="font-size:0.8rem;color:var(--text-muted);">From:</label>
+              <input type="date" id="filterDateFrom" class="input" style="width:auto;" />
+              <label for="filterDateTo" style="font-size:0.8rem;color:var(--text-muted);">To:</label>
+              <input type="date" id="filterDateTo" class="input" style="width:auto;" />
+            </div>
+            <div style="font-size:0.85rem;font-weight:600;">
+              Filtered Total: <span id="filteredTotalDisplay">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="txTableWrap">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Payment</th>
+                  <th>Amount</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-tx-cards" id="txMobileCards"></div>
+          <div id="txEmptyState" class="empty-state" style="display:none;">
+            <h3>No matching expenses found</h3>
+            <p>Add a new expense or reset your active filters to view saved records.</p>
+          </div>
+
+          <div id="loadMoreWrap" style="display:none;text-align:center;margin-top:16px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="loadMoreBtn">Load More Transactions</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== 3. ANALYTICS ==================== -->
+      <section id="view-analytics" class="view-section">
+        <div class="kpi-grid-3">
+          <article class="kpi-card">
+            <span class="kpi-label">Highest Spending Category</span>
+            <div class="kpi-value" id="anTopCategory">—</div>
+            <span class="kpi-meta" id="anTopCategoryMeta">No expenses yet</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Current Month Total</span>
+            <div class="kpi-value" id="anMonthTotal">₹0.00</div>
+            <span class="kpi-meta" id="anMomDelta">Month-over-month comparison</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Previous Month Total</span>
+            <div class="kpi-value" id="anPrevMonthTotal">₹0.00</div>
+            <span class="kpi-meta">Prior calendar month</span>
+          </article>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Monthly Expense Trend</h2>
+              <span class="badge">6-Month Trajectory</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="analyticsMonthlyChart" aria-label="Monthly expense trend chart"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Category Distribution</h2>
+              <span class="badge">All-Time Spend</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="analyticsCategoryChart" aria-label="Category spending chart"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Category Percentage Breakdown</h2>
+          </div>
+          <div id="analyticsCategoryList" class="cat-list"></div>
+        </article>
+      </section>
+
+      <!-- ==================== 4. BUDGET ==================== -->
+      <section id="view-budget" class="view-section">
+        <div class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Set Monthly Spending Budget</h2>
+            </div>
+            <form id="budgetForm" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="budgetAmountInput">Monthly Budget Limit (<span class="currency-symbol-label">₹</span>)</label>
+                <input type="number" id="budgetAmountInput" class="input" min="1" step="0.01" placeholder="e.g., 25000" required />
+                <div class="field-error" id="budgetError"></div>
+              </div>
+              <div style="margin-top:12px;">
+                <button type="submit" class="btn btn-primary">Save Monthly Budget</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Current Month Utilization</h2>
+              <span class="badge" id="budgetStatusBadge">Not Set</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px;">
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Total Budget</div>
+                <div style="font-weight:700;font-size:1.1rem;" id="budTotalDisplay">₹0.00</div>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Amount Spent</div>
+                <div style="font-weight:700;font-size:1.1rem;" id="budSpentDisplay">₹0.00</div>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Remaining</div>
+                <div style="font-weight:700;font-size:1.1rem;" id="budRemDisplay">₹0.00</div>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="budProgressFill"></div>
+            </div>
+            <div style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);" id="budPctText">0% of monthly budget utilized</div>
+            <div id="budAlertBox" class="alert-strip"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 5. SAVING GOALS ==================== -->
+      <section id="view-goals" class="view-section">
+        <div class="kpi-grid-4">
+          <article class="kpi-card highlight">
+            <span class="kpi-label">Total Net Saved</span>
+            <div class="kpi-value" id="goalTotalSaved">₹0.00</div>
+            <span class="kpi-meta">Across all saving goals</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Combined Targets</span>
+            <div class="kpi-value" id="goalTotalTarget">₹0.00</div>
+            <span class="kpi-meta" id="goalOverallPctMeta">0% overall progress</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Active Goals</span>
+            <div class="kpi-value" id="goalActiveCount">0</div>
+            <span class="kpi-meta">In progress</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Completed Goals</span>
+            <div class="kpi-value" id="goalCompletedCount">0</div>
+            <span class="kpi-meta">Target achieved</span>
+          </article>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <h2 class="card-title" style="font-size:1.3rem;">Active Saving Goals</h2>
+          <button type="button" class="btn btn-primary" data-open-goal-modal>+ Create Saving Goal</button>
+        </div>
+
+        <div id="activeGoalsGrid" class="goals-grid"></div>
+        <div id="goalsEmptyState" class="card empty-state" style="display:none;margin-bottom:18px;">
+          <h3>No active saving goals</h3>
+          <p>Create an emergency reserve, travel fund, or milestone goal and track your deposits.</p>
+        </div>
+
+        <div id="completedGoalsSection" style="display:none;margin-bottom:20px;">
+          <h2 class="card-title" style="font-size:1.25rem;margin-bottom:12px;">Completed Goals</h2>
+          <div id="completedGoalsGrid" class="goals-grid"></div>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Contribution & Withdrawal History</h2>
+            <span class="badge" id="goalLedgerCountBadge">0 entries</span>
+          </div>
+          <div id="goalLedgerContainer"></div>
+        </article>
+      </section>
+
+      <!-- ==================== 6. ACHIEVEMENTS & CONSISTENCY TRACKER ==================== -->
+      <section id="view-achievements" class="view-section">
+        <div class="kpi-grid-4">
+          <article class="kpi-card highlight">
+            <span class="kpi-label">Current Streak</span>
+            <div class="kpi-value" id="strCurrent">0 Days</div>
+            <span class="kpi-meta">Consecutive active dates</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Longest Streak</span>
+            <div class="kpi-value" id="strLongest">0 Days</div>
+            <span class="kpi-meta">All-time personal record</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">30-Day Consistency</span>
+            <div class="kpi-value" id="conDailyPct">0%</div>
+            <span class="kpi-meta" id="conDailySub">0 of 30 days active</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Unlocked Badges</span>
+            <div class="kpi-value" id="achUnlockedCount">0 / 10</div>
+            <span class="kpi-meta" id="achPctMeta">0% milestones earned</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title" id="streakMonthTitle">Daily Activity Calendar</h2>
+              <span class="badge">1 Streak / Calendar Day</span>
+            </div>
+            <div class="calendar-grid-7" id="streakCalendarGrid"></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:14px;font-size:0.76rem;color:var(--text-muted);flex-wrap:wrap;">
+              <span>Legend:</span>
+              <span><span style="display:inline-block;width:11px;height:11px;background:var(--accent);border-radius:3px;vertical-align:middle;"></span> Completed Day</span>
+              <span><span style="display:inline-block;width:11px;height:11px;background:var(--danger-soft);border:1px solid var(--danger);border-radius:3px;vertical-align:middle;"></span> Missed Day</span>
+              <span><span style="display:inline-block;width:11px;height:11px;background:var(--bg-primary);border:1px solid var(--border);border-radius:3px;vertical-align:middle;"></span> Upcoming</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Consistency Tracker</h2>
+              <span class="badge" id="conMissedBadge">0 Missed (30d)</span>
+            </div>
+            <div class="cat-list" id="consistencyBreakdownList"></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Financial Habit Builder</h2>
+              <button type="button" class="btn btn-primary btn-sm" data-open-habit-modal>+ New Habit</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+              <span style="font-size:0.76rem;color:var(--text-muted);width:100%;">Quick-Add Habits:</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset-habit="Record expenses daily|Log every purchase before bed|daily">+ Record expenses daily</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset-habit="Save money daily|Allocate spare funds toward a goal|daily">+ Save money daily</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-preset-habit="Stay within daily budget|Avoid unplanned discretionary purchases|daily">+ Stay within budget</button>
+            </div>
+            <div id="habitsListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+            <div id="habitsEmptyState" class="empty-state" style="display:none;padding:24px 12px;">
+              <h3>No habits added yet</h3>
+              <p>Create a custom financial habit or tap one of the quick-add presets above.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Recent Activity History</h2>
+              <span class="badge">Historical Log</span>
+            </div>
+            <div id="activityHistoryContainer"></div>
+          </article>
+        </div>
+
+        <article class="card" style="margin-bottom:18px;">
+          <div class="card-header">
+            <h2 class="card-title">Unlocked Achievements</h2>
+            <span class="badge badge-success" id="achUnlockedBadge">0 Earned</span>
+          </div>
+          <div id="unlockedAchievementsGrid" class="achievement-grid"></div>
+          <div id="unlockedAchievementsEmpty" class="empty-state" style="display:none;padding:24px 12px;">
+            <h3>No badges unlocked yet</h3>
+            <p>Log your first transaction, create a saving goal, or complete a daily habit to unlock badges.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Locked Badges & Unlock Conditions</h2>
+            <span class="badge" id="achLockedBadge">10 Locked</span>
+          </div>
+          <div id="lockedAchievementsGrid" class="achievement-grid"></div>
+        </article>
+      </section>
+
+      <!-- ==================== 7. SETTINGS ==================== -->
+      <section id="view-settings" class="view-section">
+        <div class="analytics-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Preferences</h2>
+            </div>
+            <div class="field-group" style="margin-bottom:14px;">
+              <label class="field-label" for="settingCurrency">Display Currency</label>
+              <select id="settingCurrency" class="select">
+                <option value="INR">Indian Rupee (₹ INR)</option>
+                <option value="USD">US Dollar ($ USD)</option>
+                <option value="EUR">Euro (€ EUR)</option>
+                <option value="GBP">British Pound (£ GBP)</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-bottom:16px;">
+              <label class="field-label" for="settingDateFormat">Date Format</label>
+              <select id="settingDateFormat" class="select">
+                <option value="DD-MMM-YYYY">DD MMM YYYY (e.g., 11 Dec 2026)</option>
+                <option value="DD/MM/YYYY">DD/MM/YYYY (e.g., 11/12/2026)</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD (ISO 8601)</option>
+              </select>
+            </div>
+            <div style="padding:12px;border-radius:var(--radius-md);background-color:var(--bg-secondary);font-size:0.83rem;">
+              <strong>Theme:</strong> Dusty Coral × Espresso<br />
+              <strong>Storage:</strong> Browser <code>localStorage</code> (Client-side isolated)
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Data Export & Backup Management</h2>
+            </div>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">
+              Export CSV ledgers or download a complete JSON backup covering transactions, saving goals, habits, streaks, and achievements.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button type="button" class="btn btn-secondary" id="exportAllCsvBtn">Export All Transactions (CSV)</button>
+              <button type="button" class="btn btn-secondary" id="exportJsonBackupBtn">Download Full JSON Backup</button>
+              <label class="btn btn-secondary" for="importJsonInput" style="cursor:pointer;">
+                Restore from JSON Backup
+                <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+              </label>
+              <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+              <button type="button" class="btn btn-danger" id="clearAllDataBtn">Clear All Transactions</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Quick Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Quick Navigation">
+    <ul class="mobile-nav-list">
+      <li><button type="button" class="mobile-nav-btn active" data-nav="dashboard">Home</button></li>
+      <li><button type="button" class="mobile-nav-btn" data-nav="transactions">Ledger</button></li>
+      <li><button type="button" class="mobile-nav-btn" data-nav="goals">Goals</button></li>
+      <li><button type="button" class="mobile-nav-btn" data-nav="achievements">Badges</button></li>
+      <li><button type="button" class="mobile-nav-btn" data-nav="analytics">Analytics</button></li>
+      <li><button type="button" class="mobile-nav-btn" data-nav="budget">Budget</button></li>
+      <li><button type="button" class="mobile-nav-btn" data-nav="settings">Settings</button></li>
+    </ul>
+  </nav>
+
+  <!-- MODAL 1: Add / Edit Expense -->
+  <div class="modal-backdrop" id="expenseModal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="card-title" id="expenseModalTitle">Add New Expense</h2>
+        <button type="button" class="icon-btn" data-close-modal="expenseModal" aria-label="Close">✕</button>
+      </div>
+      <form id="expenseForm" novalidate>
+        <input type="hidden" id="expenseEditId" />
+        <div class="field-group" style="margin-bottom:10px;">
+          <label class="field-label" for="expTitle">Expense Title *</label>
+          <input type="text" id="expTitle" class="input" maxlength="100" placeholder="e.g., Fresh Produce & Coffee" required />
+          <div class="field-error" id="errTitle"></div>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field-group">
+            <label class="field-label" for="expAmount">Amount (<span class="currency-symbol-label">₹</span>) *</label>
+            <input type="number" id="expAmount" class="input" min="0.01" step="0.01" placeholder="0.00" required />
+            <div class="field-error" id="errAmount"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="expDate">Date *</label>
+            <input type="date" id="expDate" class="input" required />
+            <div class="field-error" id="errDate"></div>
+          </div>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field-group">
+            <label class="field-label" for="expCategory">Category *</label>
+            <select id="expCategory" class="select" required></select>
+            <div class="field-error" id="errCategory"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="expPayment">Payment Method *</label>
+            <select id="expPayment" class="select" required></select>
+            <div class="field-error" id="errPayment"></div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="expNotes">Notes (Optional)</label>
+          <textarea id="expNotes" class="textarea" rows="2" maxlength="250" placeholder="Merchant or memo..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="expenseModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitExpenseBtn">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Create / Edit Saving Goal -->
+  <div class="modal-backdrop" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="card-title" id="goalModalTitle">Create Saving Goal</h2>
+        <button type="button" class="icon-btn" data-close-modal="goalModal" aria-label="Close">✕</button>
+      </div>
+      <form id="goalForm" novalidate>
+        <input type="hidden" id="goalEditId" />
+        <div class="field-group" style="margin-bottom:10px;">
+          <label class="field-label" for="goalNameInput">Goal Name *</label>
+          <input type="text" id="goalNameInput" class="input" maxlength="80" placeholder="e.g., 6-Month Emergency Reserve" required />
+          <div class="field-error" id="errGoalName"></div>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field-group">
+            <label class="field-label" for="goalTargetInput">Target Amount (<span class="currency-symbol-label">₹</span>) *</label>
+            <input type="number" id="goalTargetInput" class="input" min="1" step="0.01" placeholder="50000" required />
+            <div class="field-error" id="errGoalTarget"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="goalSavedInput">Current Saved (<span class="currency-symbol-label">₹</span>)</label>
+            <input type="number" id="goalSavedInput" class="input" min="0" step="0.01" placeholder="0" value="0" />
+            <div class="field-error" id="errGoalSaved"></div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="goalDateInput">Target Date *</label>
+          <input type="date" id="goalDateInput" class="input" required />
+          <div class="field-error" id="errGoalDate"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="goalModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitGoalBtn">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Goal Deposit / Withdrawal -->
+  <div class="modal-backdrop" id="goalTxModal" role="dialog" aria-modal="true" aria-labelledby="goalTxModalTitle">
+    <div class="modal-box" style="max-width:430px;">
+      <div class="modal-header">
+        <h2 class="card-title" id="goalTxModalTitle">Add Money to Goal</h2>
+        <button type="button" class="icon-btn" data-close-modal="goalTxModal" aria-label="Close">✕</button>
+      </div>
+      <form id="goalTxForm" novalidate>
+        <input type="hidden" id="goalTxGoalId" />
+        <input type="hidden" id="goalTxType" />
+        <p id="goalTxSubtitle" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;"></p>
+        <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="field-group">
+            <label class="field-label" for="goalTxAmount">Amount (<span class="currency-symbol-label">₹</span>) *</label>
+            <input type="number" id="goalTxAmount" class="input" min="0.01" step="0.01" required />
+            <div class="field-error" id="errGoalTxAmount"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="goalTxDate">Date *</label>
+            <input type="date" id="goalTxDate" class="input" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="goalTxNote">Note (Optional)</label>
+          <input type="text" id="goalTxNote" class="input" maxlength="120" placeholder="e.g., Monthly salary allocation" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="goalTxModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitGoalTxBtn">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Create / Edit Financial Habit -->
+  <div class="modal-backdrop" id="habitModal" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <h2 class="card-title" id="habitModalTitle">Create Financial Habit</h2>
+        <button type="button" class="icon-btn" data-close-modal="habitModal" aria-label="Close">✕</button>
+      </div>
+      <form id="habitForm" novalidate>
+        <input type="hidden" id="habitEditId" />
+        <div class="field-group" style="margin-bottom:10px;">
+          <label class="field-label" for="habitTitleInput">Habit Title *</label>
+          <input type="text" id="habitTitleInput" class="input" maxlength="80" placeholder="e.g., Record expenses daily" required />
+          <div class="field-error" id="errHabitTitle"></div>
+        </div>
+        <div class="field-group" style="margin-bottom:10px;">
+          <label class="field-label" for="habitFreqInput">Frequency *</label>
+          <select id="habitFreqInput" class="select">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="habitDescInput">Description</label>
+          <textarea id="habitDescInput" class="textarea" rows="2" maxlength="200" placeholder="Why this habit matters..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="habitModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Confirmation Dialog -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box" style="max-width:410px;">
+      <div class="modal-header">
+        <h2 class="card-title" id="confirmModalTitle">Confirm Action</h2>
+      </div>
+      <p id="confirmModalMessage" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        TRANSACTIONS: 'finora_transactions_v1',
+        BUDGET: 'finora_budget_v1',
+        SETTINGS: 'finora_settings_v1',
+        GOALS: 'finora_goals_v1',
+        GOAL_LEDGER: 'finora_goal_ledger_v1',
+        HABITS: 'finora_habits_v1',
+        HABIT_LOGS: 'finora_habit_logs_v1',
+        ACHIEVEMENTS: 'finora_achievements_v1',
+        STREAKS: 'finora_streaks_v1'
+      };
+
+      const CATEGORIES = ['Food', 'Travel', 'Shopping', 'Education', 'Bills', 'Personal', 'Entertainment', 'Health', 'Others'];
+      const PAYMENT_METHODS = ['Cash', 'UPI', 'Debit Card', 'Credit Card', 'Other'];
+      const CURRENCIES = {
+        INR: { symbol: '₹', locale: 'en-IN' },
+        USD: { symbol: '$', locale: 'en-US' },
+        EUR: { symbol: '€', locale: 'de-DE' },
+        GBP: { symbol: '£', locale: 'en-GB' }
+      };
+
+      const ACHIEVEMENT_DEFS = [
+        { id: 'first_expense', title: 'First Transaction', desc: 'Recorded your very first expense in FINORA.', condition: 'Log at least 1 transaction' },
+        { id: 'streak_7', title: '7-Day Streak', desc: 'Maintained financial activity across 7 consecutive calendar days.', condition: 'Reach a 7-day streak' },
+        { id: 'streak_14', title: '14-Day Streak', desc: 'Two full weeks of uninterrupted daily money awareness.', condition: 'Reach a 14-day streak' },
+        { id: 'streak_30', title: '30-Day Streak', desc: 'A complete 30-day streak of disciplined financial tracking.', condition: 'Reach a 30-day streak' },
+        { id: 'first_goal', title: 'First Saving Goal', desc: 'Defined your first concrete savings target.', condition: 'Create at least 1 saving goal' },
+        { id: 'first_goal_completed', title: 'Goal Achiever', desc: 'Reached 100% of a saving goal target.', condition: 'Complete 1 saving goal' },
+        { id: 'budget_achieved', title: 'Budget Master', desc: 'Kept monthly expenses within your configured budget limit.', condition: 'Configure a budget and stay <= 100% with logged expenses' },
+        { id: 'savings_milestone_10k', title: 'Savings Milestone: 10,000', desc: 'Accumulated 10,000 or more in net savings across goals.', condition: 'Reach 10,000+ net saved' },
+        { id: 'consistency_champion', title: 'Consistency Champion', desc: 'Achieved 80% or higher 30-day activity consistency.', condition: 'Reach >= 80% 30-day consistency' },
+        { id: 'personal_best', title: 'Habit Builder Pro', desc: 'Completed 10+ combined transactions, deposits, or habit check-ins.', condition: 'Log 10+ total actions' }
+      ];
+
+      const state = {
+        transactions: [],
+        budget: { monthlyLimit: 0 },
+        settings: { currency: 'INR', dateFormat: 'DD-MMM-YYYY' },
+        goals: [],
+        goalLedger: [],
+        habits: [],
+        habitLogs: [],
+        achievements: {},
+        streaks: { current: 0, longest: 0, activeDates: [], history: [] },
+        activeView: 'dashboard',
+        visibleTxLimit: 50,
+        isSubmitting: false,
+        lastSubmitFingerprint: '',
+        lastSubmitTime: 0
+      };
+
+      function getLocalDateStr(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function shiftDateStr(dateStr, deltaDays) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + deltaDays);
+        return getLocalDateStr(dt);
+      }
+
+      function roundMoney(num) {
+        return Math.round((Number(num) + Number.EPSILON) * 100) / 100;
+      }
+
+      function formatMoney(amount) {
+        const cfg = CURRENCIES[state.settings.currency] || CURRENCIES.INR;
+        const val = Number(amount) || 0;
+        try {
+          return cfg.symbol + val.toLocaleString(cfg.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        } catch (_) {
+          return cfg.symbol + val.toFixed(2);
+        }
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate || typeof isoDate !== 'string') return '—';
+        const parts = isoDate.slice(0, 10).split('-');
+        if (parts.length !== 3) return isoDate;
+        const [y, m, d] = parts;
+        const fmt = state.settings.dateFormat;
+        if (fmt === 'YYYY-MM-DD') return `${y}-${m}-${d}`;
+        if (fmt === 'DD/MM/YYYY') return `${d}/${m}/${y}`;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${d} ${months[Math.max(0, Number(m) - 1)] || m} ${y}`;
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showStorageBanner(msg, isWarning = false) {
+        const banner = document.getElementById('storageBanner');
+        const text = document.getElementById('storageBannerText');
+        if (!banner || !text) return;
+        text.textContent = msg;
+        banner.classList.toggle('warning', isWarning);
+        banner.classList.add('visible');
+      }
+
+      function safeWrite(key, value) {
+        try {
+          if (typeof window === 'undefined' || !window.localStorage) {
+            throw new Error('Browser localStorage is unavailable.');
+          }
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return { ok: true };
+        } catch (err) {
+          const isQuota = err && (err.name === 'QuotaExceededError' || err.name === 'NS_ERROR_DOM_QUOTA_REACHED');
+          const reason = isQuota
+            ? 'Browser storage quota exceeded (~5 MB limit). Export a JSON backup and clear older records.'
+            : `Unable to save to browser storage (${err && err.message ? err.message : 'Storage blocked'}).`;
+          showStorageBanner(reason, false);
+          showToast(reason, 'error');
+          return { ok: false, error: reason };
+        }
+      }
+
+      function safeRead(key, fallback, validator) {
+        try {
+          if (typeof window === 'undefined' || !window.localStorage) return fallback;
+          const raw = window.localStorage.getItem(key);
+          if (raw === null || raw === '') return fallback;
+          const parsed = JSON.parse(raw);
+          if (validator && !validator(parsed)) {
+            showStorageBanner(`Stored data for "${key}" had unexpected format and was preserved without overwriting.`, true);
+            return fallback;
+          }
+          return parsed;
+        } catch (_) {
+          showStorageBanner(`Corrupted JSON detected in "${key}". Existing raw data was preserved.`, true);
+          return fallback;
+        }
+      }
+
+      function loadAllStorage() {
+        const rawTx = safeRead(STORAGE_KEYS.TRANSACTIONS, [], Array.isArray);
+        state.transactions = rawTx.filter(t => t && typeof t.title === 'string' && Number(t.amount) > 0 && typeof t.date === 'string');
+
+        const rawBudget = safeRead(STORAGE_KEYS.BUDGET, { monthlyLimit: 0 }, b => b && typeof b === 'object');
+        state.budget = { monthlyLimit: Math.max(0, Number(rawBudget.monthlyLimit) || 0) };
+
+        const rawSettings = safeRead(STORAGE_KEYS.SETTINGS, { currency: 'INR', dateFormat: 'DD-MMM-YYYY' }, s => s && typeof s === 'object');
+        state.settings = {
+          currency: CURRENCIES[rawSettings.currency] ? rawSettings.currency : 'INR',
+          dateFormat: rawSettings.dateFormat || 'DD-MMM-YYYY'
+        };
+
+        const rawGoals = safeRead(STORAGE_KEYS.GOALS, [], Array.isArray);
+        state.goals = rawGoals.filter(g => g && typeof g.name === 'string' && Number(g.targetAmount) > 0);
+
+        const rawLedger = safeRead(STORAGE_KEYS.GOAL_LEDGER, [], Array.isArray);
+        state.goalLedger = rawLedger.filter(e => e && e.goalId && Number(e.amount) > 0);
+
+        const rawHabits = safeRead(STORAGE_KEYS.HABITS, [], Array.isArray);
+        state.habits = rawHabits.filter(h => h && typeof h.title === 'string');
+
+        const rawHabitLogs = safeRead(STORAGE_KEYS.HABIT_LOGS, [], Array.isArray);
+        state.habitLogs = rawHabitLogs.filter(l => l && l.habitId && typeof l.date === 'string');
+
+        const rawAch = safeRead(STORAGE_KEYS.ACHIEVEMENTS, {}, a => a && typeof a === 'object' && !Array.isArray(a));
+        state.achievements = rawAch;
+
+        recomputeStreaksAndAchievements(false);
+      }
+
+      function collectActivityDateMap() {
+        const map = {};
+        const bump = (d) => {
+          if (!d || typeof d !== 'string') return;
+          const day = d.slice(0, 10);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+            map[day] = (map[day] || 0) + 1;
+          }
+        };
+        state.transactions.forEach(t => bump(t.date));
+        state.goalLedger.forEach(g => bump(g.date));
+        state.habitLogs.forEach(h => bump(h.date));
+        return map;
+      }
+
+      function computeStreakStats(dateMap) {
+        const uniqueDates = Object.keys(dateMap).sort();
+        if (uniqueDates.length === 0) {
+          return { current: 0, longest: 0, activeDates: [], history: [] };
+        }
+
+        const runs = [];
+        let runStart = uniqueDates[0];
+        let prev = uniqueDates[0];
+        let len = 1;
+
+        for (let i = 1; i < uniqueDates.length; i++) {
+          const cur = uniqueDates[i];
+          if (shiftDateStr(prev, 1) === cur) {
+            len++;
+          } else {
+            runs.push({ start: runStart, end: prev, length: len });
+            runStart = cur;
+            len = 1;
+          }
+          prev = cur;
+        }
+        runs.push({ start: runStart, end: prev, length: len });
+
+        let longest = 0;
+        runs.forEach(r => { if (r.length > longest) longest = r.length; });
+
+        const today = getLocalDateStr();
+        const yesterday = shiftDateStr(today, -1);
+        const lastRun = runs[runs.length - 1];
+        const current = (lastRun.end === today || lastRun.end === yesterday) ? lastRun.length : 0;
+
+        return { current, longest, activeDates: uniqueDates, history: runs.slice().reverse() };
+      }
+
+      function computeConsistencyMetrics(dateMap) {
+        const today = getLocalDateStr();
+        let active30 = 0;
+        for (let i = 0; i < 30; i++) {
+          if (dateMap[shiftDateStr(today, -i)]) active30++;
+        }
+        const dailyPct30 = Math.round((active30 / 30) * 100);
+        const missed30 = 30 - active30;
+
+        let active7 = 0;
+        for (let i = 0; i < 7; i++) {
+          if (dateMap[shiftDateStr(today, -i)]) active7++;
+        }
+        const weeklyPct = Math.round((active7 / 7) * 100);
+
+        const now = new Date();
+        const elapsedMonthDays = now.getDate();
+        const ymPrefix = today.slice(0, 7);
+        let activeMonth = 0;
+        Object.keys(dateMap).forEach(d => {
+          if (d.startsWith(ymPrefix) && d <= today) activeMonth++;
+        });
+        const monthlyPct = elapsedMonthDays > 0 ? Math.round((activeMonth / elapsedMonthDays) * 100) : 0;
+
+        let habitRate = 0;
+        if (state.habits.length > 0) {
+          let expected = 0;
+          let actual = 0;
+          const cutoff30 = shiftDateStr(today, -29);
+          state.habits.forEach(h => {
+            const target = h.frequency === 'weekly' ? 4 : 30;
+            expected += target;
+            const logs = state.habitLogs.filter(l => l.habitId === h.id && l.date >= cutoff30 && l.date <= today);
+            actual += Math.min(target, new Set(logs.map(l => l.date)).size);
+          });
+          habitRate = expected > 0 ? Math.min(100, Math.round((actual / expected) * 100)) : 0;
+        }
+
+        return { active30, missed30, dailyPct30, active7, weeklyPct, activeMonth, elapsedMonthDays, monthlyPct, habitRate };
+      }
+
+      function recomputeStreaksAndAchievements(notifyNew = true) {
+        const dateMap = collectActivityDateMap();
+        state.streaks = computeStreakStats(dateMap);
+        safeWrite(STORAGE_KEYS.STREAKS, state.streaks);
+
+        const consistency = computeConsistencyMetrics(dateMap);
+        const totalNetSaved = state.goals.reduce((acc, g) => roundMoney(acc + (Number(g.savedAmount) || 0)), 0);
+        const completedGoalsCount = state.goals.filter(g => g.completed || Number(g.savedAmount) >= Number(g.targetAmount)).length;
+
+        const currentYM = getLocalDateStr().slice(0, 7);
+        const monthSpend = state.transactions
+          .filter(t => t.date.startsWith(currentYM))
+          .reduce((acc, t) => roundMoney(acc + Number(t.amount)), 0);
+
+        const conditions = {
+          first_expense: state.transactions.length >= 1,
+          streak_7: state.streaks.longest >= 7,
+          streak_14: state.streaks.longest >= 14,
+          streak_30: state.streaks.longest >= 30,
+          first_goal: state.goals.length >= 1,
+          first_goal_completed: completedGoalsCount >= 1,
+          budget_achieved: state.budget.monthlyLimit > 0 && state.transactions.length > 0 && monthSpend <= state.budget.monthlyLimit,
+          savings_milestone_10k: totalNetSaved >= 10000,
+          consistency_champion: consistency.dailyPct30 >= 80,
+          personal_best: (state.transactions.length + state.habitLogs.length + state.goalLedger.length) >= 10
+        };
+
+        const newlyUnlocked = [];
+        const updatedAch = Object.assign({}, state.achievements);
+        ACHIEVEMENT_DEFS.forEach(def => {
+          if (conditions[def.id] && !updatedAch[def.id]) {
+            updatedAch[def.id] = { unlockedAt: new Date().toISOString() };
+            newlyUnlocked.push(def);
+          }
+        });
+
+        if (newlyUnlocked.length > 0) {
+          state.achievements = updatedAch;
+          safeWrite(STORAGE_KEYS.ACHIEVEMENTS, state.achievements);
+          if (notifyNew) {
+            newlyUnlocked.forEach(a => showToast(`Achievement Unlocked: ${a.title}!`, 'success'));
+          }
+        }
+      }
+
+      function showToast(message, type = 'info') {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3200);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openDrawer() {
+        document.getElementById('appSidebar').classList.add('drawer-open');
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('hamburgerBtn').setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        document.getElementById('appSidebar').classList.remove('drawer-open');
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('hamburgerBtn').setAttribute('aria-expanded', 'false');
+      }
+
+      let confirmCallback = null;
+      function askConfirm(title, message, onConfirm) {
+        document.getElementById('confirmModalTitle').textContent = title;
+        document.getElementById('confirmModalMessage').textContent = message;
+        confirmCallback = onConfirm;
+        openModal('confirmModal');
+      }
+
+      const VIEW_TITLES = {
+        dashboard: 'Financial Overview',
+        transactions: 'Transactions Ledger',
+        analytics: 'Analytics & Insights',
+        budget: 'Monthly Budget',
+        goals: 'Saving Goals',
+        achievements: 'Achievements & Consistency',
+        settings: 'Settings & Data Management'
+      };
+
+      function switchView(viewName) {
+        if (!VIEW_TITLES[viewName]) return;
+        state.activeView = viewName;
+        document.getElementById('viewHeading').textContent = VIEW_TITLES[viewName];
+
+        document.querySelectorAll('.view-section').forEach(sec => {
+          sec.classList.toggle('active', sec.id === `view-${viewName}`);
+        });
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === viewName);
+        });
+
+        closeDrawer();
+        renderActiveView();
+      }
+
+      function openExpenseModal(editId = null) {
+        const form = document.getElementById('expenseForm');
+        form.reset();
+        ['errTitle', 'errAmount', 'errDate', 'errCategory', 'errPayment'].forEach(id => {
+          document.getElementById(id).textContent = '';
+        });
+
+        if (editId) {
+          const tx = state.transactions.find(t => t.id === editId);
+          if (!tx) return;
+          document.getElementById('expenseModalTitle').textContent = 'Edit Expense';
+          document.getElementById('submitExpenseBtn').textContent = 'Update Expense';
+          document.getElementById('expenseEditId').value = tx.id;
+          document.getElementById('expTitle').value = tx.title;
+          document.getElementById('expAmount').value = tx.amount;
+          document.getElementById('expDate').value = tx.date;
+          document.getElementById('expCategory').value = tx.category;
+          document.getElementById('expPayment').value = tx.paymentMethod;
+          document.getElementById('expNotes').value = tx.notes || '';
+        } else {
+          document.getElementById('expenseModalTitle').textContent = 'Add New Expense';
+          document.getElementById('submitExpenseBtn').textContent = 'Save Expense';
+          document.getElementById('expenseEditId').value = '';
+          document.getElementById('expDate').value = getLocalDateStr();
+        }
+        openModal('expenseModal');
+      }
+
+      function handleExpenseSubmit(e) {
+        e.preventDefault();
+        if (state.isSubmitting) return;
+
+        const editId = document.getElementById('expenseEditId').value.trim();
+        const title = document.getElementById('expTitle').value.trim();
+        const amount = roundMoney(parseFloat(document.getElementById('expAmount').value));
+        const date = document.getElementById('expDate').value;
+        const category = document.getElementById('expCategory').value;
+        const paymentMethod = document.getElementById('expPayment').value;
+        const notes = document.getElementById('expNotes').value.trim();
+
+        let valid = true;
+        document.getElementById('errTitle').textContent = title ? '' : 'Expense title is required.';
+        if (!title) valid = false;
+
+        document.getElementById('errAmount').textContent = (!isNaN(amount) && amount > 0) ? '' : 'Amount must be greater than zero.';
+        if (isNaN(amount) || amount <= 0) valid = false;
+
+        document.getElementById('errDate').textContent = /^\d{4}-\d{2}-\d{2}$/.test(date) ? '' : 'Please choose a valid date.';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) valid = false;
+
+        document.getElementById('errCategory').textContent = CATEGORIES.includes(category) ? '' : 'Select a category.';
+        if (!CATEGORIES.includes(category)) valid = false;
+
+        document.getElementById('errPayment').textContent = PAYMENT_METHODS.includes(paymentMethod) ? '' : 'Select a payment method.';
+        if (!PAYMENT_METHODS.includes(paymentMethod)) valid = false;
+
+        if (!valid) return;
+
+        if (!editId) {
+          const fp = `${title.toLowerCase()}|${amount}|${category}|${date}|${paymentMethod}`;
+          const now = Date.now();
+          if (fp === state.lastSubmitFingerprint && (now - state.lastSubmitTime) < 2500) {
+            showToast('Duplicate submission prevented.', 'warning');
+            return;
+          }
+          state.lastSubmitFingerprint = fp;
+          state.lastSubmitTime = now;
+        }
+
+        state.isSubmitting = true;
+        const submitBtn = document.getElementById('submitExpenseBtn');
+        submitBtn.disabled = true;
+
+        try {
+          let nextList;
+          if (editId) {
+            nextList = state.transactions.map(t => t.id === editId
+              ? Object.assign({}, t, { title, amount, date, category, paymentMethod, notes, updatedAt: new Date().toISOString() })
+              : t
+            );
+          } else {
+            const record = {
+              id: uid('tx'),
+              title,
+              amount,
+              date,
+              category,
+              paymentMethod,
+              notes,
+              createdAt: new Date().toISOString()
+            };
+            nextList = [record, ...state.transactions];
+          }
+
+          if (!safeWrite(STORAGE_KEYS.TRANSACTIONS, nextList).ok) return;
+          state.transactions = nextList;
+          recomputeStreaksAndAchievements(true);
+          closeModal('expenseModal');
+          showToast(editId ? 'Expense updated.' : 'Expense saved.', 'success');
+          renderAll();
+        } finally {
+          state.isSubmitting = false;
+          submitBtn.disabled = false;
+        }
+      }
+
+      function deleteExpense(id) {
+        const tx = state.transactions.find(t => t.id === id);
+        if (!tx) return;
+        askConfirm('Delete Expense', `Delete "${tx.title}" (${formatMoney(tx.amount)})?`, () => {
+          const nextList = state.transactions.filter(t => t.id !== id);
+          if (!safeWrite(STORAGE_KEYS.TRANSACTIONS, nextList).ok) return;
+          state.transactions = nextList;
+          recomputeStreaksAndAchievements(false);
+          showToast('Expense deleted.', 'success');
+          renderAll();
+        });
+      }
+
+      function openGoalModal(editId = null) {
+        const form = document.getElementById('goalForm');
+        form.reset();
+        ['errGoalName', 'errGoalTarget', 'errGoalSaved', 'errGoalDate'].forEach(id => {
+          document.getElementById(id).textContent = '';
+        });
+
+        if (editId) {
+          const g = state.goals.find(item => item.id === editId);
+          if (!g) return;
+          document.getElementById('goalModalTitle').textContent = 'Edit Saving Goal';
+          document.getElementById('goalEditId').value = g.id;
+          document.getElementById('goalNameInput').value = g.name;
+          document.getElementById('goalTargetInput').value = g.targetAmount;
+          document.getElementById('goalSavedInput').value = g.savedAmount;
+          document.getElementById('goalDateInput').value = g.targetDate;
+        } else {
+          document.getElementById('goalModalTitle').textContent = 'Create Saving Goal';
+          document.getElementById('goalEditId').value = '';
+          document.getElementById('goalSavedInput').value = '0';
+          document.getElementById('goalDateInput').value = shiftDateStr(getLocalDateStr(), 180);
+        }
+        openModal('goalModal');
+      }
+
+      function handleGoalSubmit(e) {
+        e.preventDefault();
+        const editId = document.getElementById('goalEditId').value.trim();
+        const name = document.getElementById('goalNameInput').value.trim();
+        const targetAmount = roundMoney(parseFloat(document.getElementById('goalTargetInput').value));
+        const savedAmount = roundMoney(parseFloat(document.getElementById('goalSavedInput').value || '0'));
+        const targetDate = document.getElementById('goalDateInput').value;
+
+        let valid = true;
+        document.getElementById('errGoalName').textContent = name ? '' : 'Goal name is required.';
+        if (!name) valid = false;
+        document.getElementById('errGoalTarget').textContent = (!isNaN(targetAmount) && targetAmount > 0) ? '' : 'Target must be greater than zero.';
+        if (isNaN(targetAmount) || targetAmount <= 0) valid = false;
+        document.getElementById('errGoalSaved').textContent = (!isNaN(savedAmount) && savedAmount >= 0) ? '' : 'Saved amount cannot be negative.';
+        if (isNaN(savedAmount) || savedAmount < 0) valid = false;
+        document.getElementById('errGoalDate').textContent = /^\d{4}-\d{2}-\d{2}$/.test(targetDate) ? '' : 'Target date is required.';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) valid = false;
+        if (!valid) return;
+
+        const completed = savedAmount >= targetAmount;
+        let nextGoals;
+        let nextLedger = state.goalLedger.slice();
+
+        if (editId) {
+          nextGoals = state.goals.map(g => g.id === editId
+            ? Object.assign({}, g, {
+                name,
+                targetAmount,
+                savedAmount,
+                targetDate,
+                completed,
+                completedAt: completed ? (g.completedAt || new Date().toISOString()) : null
+              })
+            : g
+          );
+        } else {
+          const newGoal = {
+            id: uid('goal'),
+            name,
+            targetAmount,
+            savedAmount,
+            targetDate,
+            completed,
+            completedAt: completed ? new Date().toISOString() : null,
+            createdAt: new Date().toISOString()
+          };
+          nextGoals = [newGoal, ...state.goals];
+          if (savedAmount > 0) {
+            nextLedger.unshift({
+              id: uid('gled'),
+              goalId: newGoal.id,
+              goalName: name,
+              type: 'deposit',
+              amount: savedAmount,
+              date: getLocalDateStr(),
+              note: 'Initial deposit',
+              createdAt: new Date().toISOString()
+            });
+          }
+        }
+
+        if (!safeWrite(STORAGE_KEYS.GOALS, nextGoals).ok) return;
+        safeWrite(STORAGE_KEYS.GOAL_LEDGER, nextLedger);
+
+        state.goals = nextGoals;
+        state.goalLedger = nextLedger;
+        recomputeStreaksAndAchievements(true);
+        closeModal('goalModal');
+        showToast(editId ? 'Saving goal updated.' : 'Saving goal created.', 'success');
+        renderAll();
+      }
+
+      function openGoalTxModal(goalId, type) {
+        const goal = state.goals.find(g => g.id === goalId);
+        if (!goal) return;
+        document.getElementById('goalTxForm').reset();
+        document.getElementById('errGoalTxAmount').textContent = '';
+        document.getElementById('goalTxGoalId').value = goal.id;
+        document.getElementById('goalTxType').value = type;
+        document.getElementById('goalTxDate').value = getLocalDateStr();
+        document.getElementById('goalTxModalTitle').textContent = type === 'deposit' ? 'Add Money to Goal' : 'Withdraw from Goal';
+        document.getElementById('goalTxSubtitle').textContent = `${goal.name} — Saved: ${formatMoney(goal.savedAmount)} / ${formatMoney(goal.targetAmount)}`;
+        document.getElementById('submitGoalTxBtn').textContent = type === 'deposit' ? 'Add Funds' : 'Withdraw Funds';
+        openModal('goalTxModal');
+      }
+
+      function handleGoalTxSubmit(e) {
+        e.preventDefault();
+        const goalId = document.getElementById('goalTxGoalId').value;
+        const type = document.getElementById('goalTxType').value;
+        const amount = roundMoney(parseFloat(document.getElementById('goalTxAmount').value));
+        const date = document.getElementById('goalTxDate').value || getLocalDateStr();
+        const note = document.getElementById('goalTxNote').value.trim();
+
+        const goal = state.goals.find(g => g.id === goalId);
+        if (!goal) return;
+
+        if (isNaN(amount) || amount <= 0) {
+          document.getElementById('errGoalTxAmount').textContent = 'Enter an amount greater than zero.';
+          return;
+        }
+        if (type === 'withdraw' && amount > goal.savedAmount) {
+          document.getElementById('errGoalTxAmount').textContent = `Cannot withdraw more than current balance (${formatMoney(goal.savedAmount)}).`;
+          return;
+        }
+
+        const newBalance = type === 'deposit'
+          ? roundMoney(goal.savedAmount + amount)
+          : roundMoney(goal.savedAmount - amount);
+        const nowCompleted = newBalance >= goal.targetAmount;
+        const justCompleted = !goal.completed && nowCompleted;
+
+        const nextGoals = state.goals.map(g => g.id === goalId
+          ? Object.assign({}, g, {
+              savedAmount: newBalance,
+              completed: nowCompleted,
+              completedAt: nowCompleted ? (g.completedAt || new Date().toISOString()) : null
+            })
+          : g
+        );
+
+        const entry = {
+          id: uid('gled'),
+          goalId: goal.id,
+          goalName: goal.name,
+          type,
+          amount,
+          date,
+          note: note || (type === 'deposit' ? 'Goal contribution' : 'Goal withdrawal'),
+          createdAt: new Date().toISOString()
+        };
+        const nextLedger = [entry, ...state.goalLedger];
+
+        if (!safeWrite(STORAGE_KEYS.GOALS, nextGoals).ok) return;
+        safeWrite(STORAGE_KEYS.GOAL_LEDGER, nextLedger);
+
+        state.goals = nextGoals;
+        state.goalLedger = nextLedger;
+        recomputeStreaksAndAchievements(true);
+        closeModal('goalTxModal');
+        showToast(justCompleted ? `Goal Completed: ${goal.name}!` : (type === 'deposit' ? 'Money added to goal.' : 'Withdrawal recorded.'), 'success');
+        renderAll();
+      }
+
+      function deleteGoal(goalId) {
+        const g = state.goals.find(item => item.id === goalId);
+        if (!g) return;
+        askConfirm('Delete Saving Goal', `Delete "${g.name}" and its contribution history?`, () => {
+          const nextGoals = state.goals.filter(item => item.id !== goalId);
+          const nextLedger = state.goalLedger.filter(l => l.goalId !== goalId);
+          if (!safeWrite(STORAGE_KEYS.GOALS, nextGoals).ok) return;
+          safeWrite(STORAGE_KEYS.GOAL_LEDGER, nextLedger);
+          state.goals = nextGoals;
+          state.goalLedger = nextLedger;
+          recomputeStreaksAndAchievements(false);
+          showToast('Saving goal deleted.', 'success');
+          renderAll();
+        });
+      }
+
+      function openHabitModal(editId = null) {
+        document.getElementById('habitForm').reset();
+        document.getElementById('errHabitTitle').textContent = '';
+        if (editId) {
+          const h = state.habits.find(item => item.id === editId);
+          if (!h) return;
+          document.getElementById('habitModalTitle').textContent = 'Edit Financial Habit';
+          document.getElementById('habitEditId').value = h.id;
+          document.getElementById('habitTitleInput').value = h.title;
+          document.getElementById('habitFreqInput').value = h.frequency;
+          document.getElementById('habitDescInput').value = h.description || '';
+        } else {
+          document.getElementById('habitModalTitle').textContent = 'Create Financial Habit';
+          document.getElementById('habitEditId').value = '';
+        }
+        openModal('habitModal');
+      }
+
+      function createHabitRecord(title, description, frequency) {
+        const habit = {
+          id: uid('hab'),
+          title,
+          description,
+          frequency: frequency === 'weekly' ? 'weekly' : 'daily',
+          createdAt: new Date().toISOString()
+        };
+        const nextHabits = [habit, ...state.habits];
+        if (!safeWrite(STORAGE_KEYS.HABITS, nextHabits).ok) return false;
+        state.habits = nextHabits;
+        recomputeStreaksAndAchievements(true);
+        return true;
+      }
+
+      function handleHabitSubmit(e) {
+        e.preventDefault();
+        const editId = document.getElementById('habitEditId').value.trim();
+        const title = document.getElementById('habitTitleInput').value.trim();
+        const frequency = document.getElementById('habitFreqInput').value;
+        const description = document.getElementById('habitDescInput').value.trim();
+
+        if (!title) {
+          document.getElementById('errHabitTitle').textContent = 'Habit title is required.';
+          return;
+        }
+
+        if (editId) {
+          const nextHabits = state.habits.map(h => h.id === editId ? Object.assign({}, h, { title, frequency, description }) : h);
+          if (!safeWrite(STORAGE_KEYS.HABITS, nextHabits).ok) return;
+          state.habits = nextHabits;
+          showToast('Habit updated.', 'success');
+        } else {
+          if (!createHabitRecord(title, description, frequency)) return;
+          showToast('Habit created.', 'success');
+        }
+        closeModal('habitModal');
+        renderAll();
+      }
+
+      function toggleHabitToday(habitId) {
+        const habit = state.habits.find(h => h.id === habitId);
+        if (!habit) return;
+        const today = getLocalDateStr();
+        const existingIdx = state.habitLogs.findIndex(l => l.habitId === habitId && l.date === today);
+        let nextLogs;
+        if (existingIdx >= 0) {
+          nextLogs = state.habitLogs.filter((_, idx) => idx !== existingIdx);
+        } else {
+          nextLogs = [{
+            id: uid('hlog'),
+            habitId: habit.id,
+            habitTitle: habit.title,
+            date: today,
+            createdAt: new Date().toISOString()
+          }, ...state.habitLogs];
+        }
+        if (!safeWrite(STORAGE_KEYS.HABIT_LOGS, nextLogs).ok) return;
+        state.habitLogs = nextLogs;
+        recomputeStreaksAndAchievements(true);
+        showToast(existingIdx >= 0 ? 'Habit unchecked for today.' : `Completed: ${habit.title}`, 'success');
+        renderAll();
+      }
+
+      function deleteHabit(habitId) {
+        const h = state.habits.find(item => item.id === habitId);
+        if (!h) return;
+        askConfirm('Delete Habit', `Delete "${h.title}" and its completion history?`, () => {
+          const nextHabits = state.habits.filter(item => item.id !== habitId);
+          const nextLogs = state.habitLogs.filter(l => l.habitId !== habitId);
+          if (!safeWrite(STORAGE_KEYS.HABITS, nextHabits).ok) return;
+          safeWrite(STORAGE_KEYS.HABIT_LOGS, nextLogs);
+          state.habits = nextHabits;
+          state.habitLogs = nextLogs;
+          recomputeStreaksAndAchievements(false);
+          showToast('Habit deleted.', 'success');
+          renderAll();
+        });
+      }
+
+      function getFilteredTransactions() {
+        const q = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+        const cat = document.getElementById('filterCategory').value;
+        const pay = document.getElementById('filterPayment').value;
+        const month = document.getElementById('filterMonth').value;
+        const year = document.getElementById('filterYear').value;
+        const from = document.getElementById('filterDateFrom').value;
+        const to = document.getElementById('filterDateTo').value;
+        const sortBy = document.getElementById('sortBySelect').value;
+
+        const filtered = state.transactions.filter(t => {
+          if (q && !t.title.toLowerCase().includes(q)) return false;
+          if (cat !== 'ALL' && t.category !== cat) return false;
+          if (pay !== 'ALL' && t.paymentMethod !== pay) return false;
+          if (year !== 'ALL' && !t.date.startsWith(year)) return false;
+          if (month !== 'ALL' && t.date.slice(5, 7) !== month) return false;
+          if (from && t.date < from) return false;
+          if (to && t.date > to) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sortBy === 'oldest') return a.date.localeCompare(b.date);
+          if (sortBy === 'highest') return b.amount - a.amount;
+          if (sortBy === 'lowest') return a.amount - b.amount;
+          return b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || '');
+        });
+
+        return filtered;
+      }
+
+      function computeExpenseMetrics() {
+        const today = getLocalDateStr();
+        const curYM = today.slice(0, 7);
+        const now = new Date();
+        const prevDt = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const prevYM = `${prevDt.getFullYear()}-${String(prevDt.getMonth() + 1).padStart(2, '0')}`;
+
+        let total = 0;
+        let monthly = 0;
+        let prevMonthly = 0;
+        let daily = 0;
+        const byCategory = {};
+        const byMonth = {};
+
+        for (let i = 0; i < state.transactions.length; i++) {
+          const t = state.transactions[i];
+          const amt = Number(t.amount) || 0;
+          total = roundMoney(total + amt);
+          if (t.date === today) daily = roundMoney(daily + amt);
+          if (t.date.startsWith(curYM)) monthly = roundMoney(monthly + amt);
+          if (t.date.startsWith(prevYM)) prevMonthly = roundMoney(prevMonthly + amt);
+          byCategory[t.category] = roundMoney((byCategory[t.category] || 0) + amt);
+          const ym = t.date.slice(0, 7);
+          byMonth[ym] = roundMoney((byMonth[ym] || 0) + amt);
+        }
+
+        const count = state.transactions.length;
+        const average = count > 0 ? roundMoney(total / count) : 0;
+        return { total, monthly, prevMonthly, daily, count, average, byCategory, byMonth };
+      }
+
+      function drawBarChart(canvasId, labels, values, barColor = '#D6A5A0') {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 48, padR = 14, padT = 18, padB = 34;
+        const plotW = Math.max(10, w - padL - padR);
+        const plotH = Math.max(10, h - padT - padB);
+        const maxVal = Math.max(1, ...values);
+
+        ctx.strokeStyle = '#E5D8CE';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#806A60';
+        ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'right';
+
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (plotH * i) / 4;
+          const val = maxVal * (1 - i / 4);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillText(val >= 1000 ? `${(val / 1000).toFixed(1)}k` : Math.round(val).toString(), padL - 6, y + 4);
+        }
+
+        const count = labels.length || 1;
+        const step = plotW / count;
+        const barW = Math.min(40, step * 0.56);
+
+        ctx.textAlign = 'center';
+        labels.forEach((lbl, idx) => {
+          const v = values[idx] || 0;
+          const barH = (v / maxVal) * plotH;
+          const x = padL + idx * step + (step - barW) / 2;
+          const y = padT + plotH - barH;
+
+          ctx.fillStyle = barColor;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(x, y, barW, Math.max(2, barH), [6, 6, 0, 0]);
+          } else {
+            ctx.rect(x, y, barW, Math.max(2, barH));
+          }
+          ctx.fill();
+
+          ctx.fillStyle = '#382820';
+          const shortLbl = lbl.length > 6 && w < 420 ? lbl.slice(0, 5) : lbl;
+          ctx.fillText(shortLbl, padL + idx * step + step / 2, h - 12);
+        });
+      }
+
+      function getLastSixMonthsSeries(byMonthMap) {
+        const labels = [];
+        const values = [];
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const now = new Date();
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          labels.push(monthNames[d.getMonth()]);
+          values.push(byMonthMap[ym] || 0);
+        }
+        return { labels, values };
+      }
+
+      function renderCategoryBars(containerId, byCategory, total) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const entries = Object.entries(byCategory).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+          container.innerHTML = '<div style="font-size:0.85rem;color:var(--text-muted);">No expense data recorded yet.</div>';
+          return;
+        }
+        container.innerHTML = entries.map(([cat, amt]) => {
+          const pct = total > 0 ? Math.round((amt / total) * 100) : 0;
+          return `
+            <div>
+              <div class="cat-row-top">
+                <strong>${cat}</strong>
+                <span>${formatMoney(amt)} (${pct}%)</span>
+              </div>
+              <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderBudgetBlock(monthlySpent, fillId, pctId, remId, alertId) {
+        const limit = state.budget.monthlyLimit;
+        const fill = document.getElementById(fillId);
+        const pctEl = document.getElementById(pctId);
+        const remEl = document.getElementById(remId);
+        const alertEl = document.getElementById(alertId);
+
+        if (limit <= 0) {
+          fill.style.width = '0%';
+          fill.className = 'progress-fill';
+          pctEl.textContent = 'No monthly budget set';
+          remEl.textContent = 'Set a limit in Budget';
+          alertEl.className = 'alert-strip';
+          return;
+        }
+
+        const rawPct = (monthlySpent / limit) * 100;
+        const clampedPct = Math.min(100, Math.round(rawPct));
+        const rem = roundMoney(limit - monthlySpent);
+
+        fill.style.width = `${clampedPct}%`;
+        fill.className = 'progress-fill' + (rawPct > 100 ? ' danger' : rawPct >= 80 ? ' warning' : '');
+        pctEl.textContent = `${Math.round(rawPct)}% used`;
+        remEl.textContent = rem >= 0 ? `Remaining: ${formatMoney(rem)}` : `Exceeded by ${formatMoney(Math.abs(rem))}`;
+
+        if (rawPct > 100) {
+          alertEl.className = 'alert-strip danger';
+          alertEl.textContent = `Budget Exceeded: Monthly spending is ${formatMoney(Math.abs(rem))} above your ${formatMoney(limit)} limit.`;
+        } else if (rawPct >= 80) {
+          alertEl.className = 'alert-strip warning';
+          alertEl.textContent = `Budget Warning: You have used ${Math.round(rawPct)}% of your monthly budget.`;
+        } else {
+          alertEl.className = 'alert-strip';
+        }
+      }
+
+      function renderDashboard(metrics) {
+        document.getElementById('kpiTotal').textContent = formatMoney(metrics.total);
+        document.getElementById('kpiMonthly').textContent = formatMoney(metrics.monthly);
+        document.getElementById('kpiToday').textContent = formatMoney(metrics.daily);
+        document.getElementById('kpiCount').textContent = String(metrics.count);
+        document.getElementById('kpiAverage').textContent = formatMoney(metrics.average);
+
+        document.getElementById('dashBudgetSpent').textContent = formatMoney(metrics.monthly);
+        document.getElementById('dashBudgetLimit').textContent = formatMoney(state.budget.monthlyLimit);
+        renderBudgetBlock(metrics.monthly, 'dashBudgetFill', 'dashBudgetPct', 'dashBudgetRem', 'dashBudgetAlert');
+
+        const recent = state.transactions.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+        const recentWrap = document.getElementById('recentTxContainer');
+        if (recent.length === 0) {
+          recentWrap.innerHTML = '<div class="empty-state" style="padding:20px;"><p>No expenses logged yet. Tap "+ Add Expense" to start.</p></div>';
+        } else {
+          recentWrap.innerHTML = recent.map(t => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;">
+              <div>
+                <div style="font-weight:600;">${escapeHtml(t.title)}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">${t.category} • ${formatDisplayDate(t.date)} • ${t.paymentMethod}</div>
+              </div>
+              <div class="tx-amount">${formatMoney(t.amount)}</div>
+            </div>
+          `).join('');
+        }
+
+        renderCategoryBars('dashCategoryContainer', metrics.byCategory, metrics.total);
+        const series = getLastSixMonthsSeries(metrics.byMonth);
+        drawBarChart('dashMonthlyChart', series.labels, series.values, '#D6A5A0');
+      }
+
+      function renderTransactions() {
+        const yearSel = document.getElementById('filterYear');
+        const currentYearVal = yearSel.value;
+        const years = Array.from(new Set(state.transactions.map(t => t.date.slice(0, 4)))).sort().reverse();
+        yearSel.innerHTML = '<option value="ALL">All Years</option>' + years.map(y => `<option value="${y}">${y}</option>`).join('');
+        if (years.includes(currentYearVal)) yearSel.value = currentYearVal;
+
+        const filtered = getFilteredTransactions();
+        document.getElementById('filteredCountBadge').textContent = String(filtered.length);
+        const filteredSum = filtered.reduce((acc, t) => roundMoney(acc + t.amount), 0);
+        document.getElementById('filteredTotalDisplay').textContent = formatMoney(filteredSum);
+
+        const tbody = document.getElementById('txTableBody');
+        const mobileCards = document.getElementById('txMobileCards');
+        const emptyEl = document.getElementById('txEmptyState');
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          mobileCards.innerHTML = '';
+          emptyEl.style.display = 'block';
+          loadMoreWrap.style.display = 'none';
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        const slice = filtered.slice(0, state.visibleTxLimit);
+        loadMoreWrap.style.display = filtered.length > state.visibleTxLimit ? 'block' : 'none';
+
+        const fragRows = document.createDocumentFragment();
+        const fragCards = document.createDocumentFragment();
+
+        slice.forEach(t => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>
+              <div class="tx-title-cell">${escapeHtml(t.title)}</div>
+              ${t.notes ? `<div class="tx-note-sub">${escapeHtml(t.notes)}</div>` : ''}
+            </td>
+            <td><span class="badge">${t.category}</span></td>
+            <td>${formatDisplayDate(t.date)}</td>
+            <td>${t.paymentMethod}</td>
+            <td class="tx-amount">${formatMoney(t.amount)}</td>
+            <td style="text-align:right;white-space:nowrap;">
+              <button type="button" class="icon-btn" data-edit-tx="${t.id}" title="Edit">✎</button>
+              <button type="button" class="icon-btn danger" data-del-tx="${t.id}" title="Delete">✕</button>
+            </td>
+          `;
+          fragRows.appendChild(tr);
+
+          const card = document.createElement('div');
+          card.className = 'mobile-tx-card';
+          card.innerHTML = `
+            <div class="mobile-tx-card-top">
+              <div>
+                <div class="tx-title-cell">${escapeHtml(t.title)}</div>
+                ${t.notes ? `<div class="tx-note-sub">${escapeHtml(t.notes)}</div>` : ''}
+              </div>
+              <div class="tx-amount">${formatMoney(t.amount)}</div>
+            </div>
+            <div class="mobile-tx-card-meta">
+              <span><span class="badge">${t.category}</span> • ${t.paymentMethod} • ${formatDisplayDate(t.date)}</span>
+              <span style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" data-edit-tx="${t.id}">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-tx="${t.id}">Delete</button>
+              </span>
+            </div>
+          `;
+          fragCards.appendChild(card);
+        });
+
+        tbody.innerHTML = '';
+        tbody.appendChild(fragRows);
+        mobileCards.innerHTML = '';
+        mobileCards.appendChild(fragCards);
+      }
+
+      function renderAnalytics(metrics) {
+        const sortedCats = Object.entries(metrics.byCategory).sort((a, b) => b[1] - a[1]);
+        if (sortedCats.length > 0) {
+          const [topCat, topAmt] = sortedCats[0];
+          const pct = metrics.total > 0 ? Math.round((topAmt / metrics.total) * 100) : 0;
+          document.getElementById('anTopCategory').textContent = topCat;
+          document.getElementById('anTopCategoryMeta').textContent = `${formatMoney(topAmt)} (${pct}% of total)`;
+        } else {
+          document.getElementById('anTopCategory').textContent = '—';
+          document.getElementById('anTopCategoryMeta').textContent = 'No expenses recorded';
+        }
+
+        document.getElementById('anMonthTotal').textContent = formatMoney(metrics.monthly);
+        document.getElementById('anPrevMonthTotal').textContent = formatMoney(metrics.prevMonthly);
+        const diff = roundMoney(metrics.monthly - metrics.prevMonthly);
+        document.getElementById('anMomDelta').textContent = metrics.prevMonthly > 0
+          ? `${diff >= 0 ? '+' : ''}${formatMoney(diff)} vs last month`
+          : 'No prior month baseline';
+
+        renderCategoryBars('analyticsCategoryList', metrics.byCategory, metrics.total);
+        const series = getLastSixMonthsSeries(metrics.byMonth);
+        drawBarChart('analyticsMonthlyChart', series.labels, series.values, '#382820');
+        drawBarChart('analyticsCategoryChart', sortedCats.map(c => c[0]), sortedCats.map(c => c[1]), '#D6A5A0');
+      }
+
+      function renderBudgetView(metrics) {
+        const limit = state.budget.monthlyLimit;
+        document.getElementById('budgetAmountInput').value = limit > 0 ? limit : '';
+        document.getElementById('budTotalDisplay').textContent = formatMoney(limit);
+        document.getElementById('budSpentDisplay').textContent = formatMoney(metrics.monthly);
+        const rem = roundMoney(limit - metrics.monthly);
+        document.getElementById('budRemDisplay').textContent = limit > 0 ? formatMoney(Math.max(0, rem)) : '—';
+        document.getElementById('budgetStatusBadge').textContent = limit > 0 ? 'Active Limit' : 'Not Set';
+        renderBudgetBlock(metrics.monthly, 'budProgressFill', 'budPctText', 'budRemDisplay', 'budAlertBox');
+      }
+
+      function buildGoalCardHtml(g) {
+        const isDone = g.completed || g.savedAmount >= g.targetAmount;
+        const pct = g.targetAmount > 0 ? Math.min(100, Math.round((g.savedAmount / g.targetAmount) * 100)) : 0;
+        const remaining = Math.max(0, roundMoney(g.targetAmount - g.savedAmount));
+        return `
+          <article class="goal-card ${isDone ? 'completed' : ''}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+                <h3 class="card-title">${escapeHtml(g.name)}</h3>
+                <span class="badge ${isDone ? 'badge-success' : 'badge-accent'}">${isDone ? 'Completed' : `${pct}%`}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
+                Target Date: ${formatDisplayDate(g.targetDate)}
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:6px;">
+                <span>Saved: <strong>${formatMoney(g.savedAmount)}</strong></span>
+                <span>Target: <strong>${formatMoney(g.targetAmount)}</strong></span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${isDone ? '' : 'accent'}" style="width:${pct}%"></div>
+              </div>
+              <div style="font-size:0.79rem;color:var(--text-muted);margin-top:6px;">
+                ${isDone ? 'Target reached!' : `Remaining: ${formatMoney(remaining)}`}
+              </div>
+            </div>
+            <div class="goal-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-goal-tx="${g.id}|deposit">+ Add Money</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-goal-tx="${g.id}|withdraw">Withdraw</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-edit-goal="${g.id}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-goal="${g.id}">Delete</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderGoalsView() {
+        const totalSaved = state.goals.reduce((acc, g) => roundMoney(acc + Number(g.savedAmount)), 0);
+        const totalTarget = state.goals.reduce((acc, g) => roundMoney(acc + Number(g.targetAmount)), 0);
+        const completedGoals = state.goals.filter(g => g.completed || g.savedAmount >= g.targetAmount);
+        const activeGoals = state.goals.filter(g => !(g.completed || g.savedAmount >= g.targetAmount));
+        const overallPct = totalTarget > 0 ? Math.min(100, Math.round((totalSaved / totalTarget) * 100)) : 0;
+
+        document.getElementById('goalTotalSaved').textContent = formatMoney(totalSaved);
+        document.getElementById('goalTotalTarget').textContent = formatMoney(totalTarget);
+        document.getElementById('goalOverallPctMeta').textContent = `${overallPct}% overall progress`;
+        document.getElementById('goalActiveCount').textContent = String(activeGoals.length);
+        document.getElementById('goalCompletedCount').textContent = String(completedGoals.length);
+
+        const activeGrid = document.getElementById('activeGoalsGrid');
+        const emptyEl = document.getElementById('goalsEmptyState');
+        if (activeGoals.length === 0) {
+          activeGrid.innerHTML = '';
+          emptyEl.style.display = 'block';
+        } else {
+          emptyEl.style.display = 'none';
+          activeGrid.innerHTML = activeGoals.map(buildGoalCardHtml).join('');
+        }
+
+        const compSec = document.getElementById('completedGoalsSection');
+        const compGrid = document.getElementById('completedGoalsGrid');
+        if (completedGoals.length > 0) {
+          compSec.style.display = 'block';
+          compGrid.innerHTML = completedGoals.map(buildGoalCardHtml).join('');
+        } else {
+          compSec.style.display = 'none';
+          compGrid.innerHTML = '';
+        }
+
+        document.getElementById('goalLedgerCountBadge').textContent = `${state.goalLedger.length} entries`;
+        const ledgerEl = document.getElementById('goalLedgerContainer');
+        if (state.goalLedger.length === 0) {
+          ledgerEl.innerHTML = '<div style="font-size:0.85rem;color:var(--text-muted);">No contributions or withdrawals recorded yet.</div>';
+        } else {
+          ledgerEl.innerHTML = state.goalLedger.slice(0, 20).map(item => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;">
+              <div>
+                <div style="font-weight:600;">${escapeHtml(item.goalName)} — ${item.type === 'deposit' ? 'Contribution' : 'Withdrawal'}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">${formatDisplayDate(item.date)} • ${escapeHtml(item.note || '')}</div>
+              </div>
+              <div class="tx-amount" style="color:${item.type === 'deposit' ? 'var(--success)' : 'var(--danger)'};">
+                ${item.type === 'deposit' ? '+' : '-'}${formatMoney(item.amount)}
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderAchievementsView() {
+        const dateMap = collectActivityDateMap();
+        const consistency = computeConsistencyMetrics(dateMap);
+
+        document.getElementById('strCurrent').textContent = `${state.streaks.current} Day${state.streaks.current === 1 ? '' : 's'}`;
+        document.getElementById('strLongest').textContent = `${state.streaks.longest} Day${state.streaks.longest === 1 ? '' : 's'}`;
+        document.getElementById('conDailyPct').textContent = `${consistency.dailyPct30}%`;
+        document.getElementById('conDailySub').textContent = `${consistency.active30} of 30 days active`;
+        document.getElementById('conMissedBadge').textContent = `${consistency.missed30} Missed (30d)`;
+
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const todayStr = getLocalDateStr(now);
+        const firstActiveDate = state.streaks.activeDates[0] || todayStr;
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        document.getElementById('streakMonthTitle').textContent = `${monthNames[month]} ${year} Activity Calendar`;
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="cal-day-header">${d}</div>`).join('');
+        let cells = '';
+        for (let i = 0; i < firstDay; i++) cells += '<div class="cal-cell empty"></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const cnt = dateMap[ds] || 0;
+          let cls = '';
+          if (cnt >= 4) cls = 'active-3';
+          else if (cnt >= 2) cls = 'active-2';
+          else if (cnt === 1) cls = 'active-1';
+          else if (ds < todayStr && ds >= firstActiveDate) cls = 'missed';
+
+          cells += `<div class="cal-cell ${cls} ${ds === todayStr ? 'today' : ''}" title="${ds}: ${cnt} recorded actions">${d}</div>`;
+        }
+        document.getElementById('streakCalendarGrid').innerHTML = dayHeaders + cells;
+
+        document.getElementById('consistencyBreakdownList').innerHTML = `
+          <div>
+            <div class="cat-row-top"><strong>Daily Consistency (Last 30 Days)</strong><span>${consistency.dailyPct30}% (${consistency.active30}/30 days)</span></div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${consistency.dailyPct30}%"></div></div>
+          </div>
+          <div>
+            <div class="cat-row-top"><strong>Weekly Consistency (Last 7 Days)</strong><span>${consistency.weeklyPct}% (${consistency.active7}/7 days)</span></div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${consistency.weeklyPct}%"></div></div>
+          </div>
+          <div>
+            <div class="cat-row-top"><strong>Monthly Consistency (Elapsed Days)</strong><span>${consistency.monthlyPct}% (${consistency.activeMonth}/${consistency.elapsedMonthDays} days)</span></div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${consistency.monthlyPct}%"></div></div>
+          </div>
+          <div>
+            <div class="cat-row-top"><strong>Habit Completion Rate (30d)</strong><span>${consistency.habitRate}%</span></div>
+            <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${consistency.habitRate}%;background:var(--success);"></div></div>
+          </div>
+        `;
+
+        const doneTodaySet = new Set(state.habitLogs.filter(l => l.date === todayStr).map(l => l.habitId));
+        const habList = document.getElementById('habitsListContainer');
+        const habEmpty = document.getElementById('habitsEmptyState');
+        if (state.habits.length === 0) {
+          habList.innerHTML = '';
+          habEmpty.style.display = 'block';
+        } else {
+          habEmpty.style.display = 'none';
+          habList.innerHTML = state.habits.map(h => {
+            const done = doneTodaySet.has(h.id);
+            const totalChecks = state.habitLogs.filter(l => l.habitId === h.id).length;
+            return `
+              <div class="habit-item ${done ? 'done-today' : ''}">
+                <div style="flex:1;min-width:180px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong>${escapeHtml(h.title)}</strong>
+                    <span class="badge">${h.frequency === 'weekly' ? 'Weekly' : 'Daily'}</span>
+                    <span class="badge badge-accent">${totalChecks}x</span>
+                  </div>
+                  ${h.description ? `<div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">${escapeHtml(h.description)}</div>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn ${done ? 'btn-success' : 'btn-primary'} btn-sm" data-toggle-habit="${h.id}">
+                    ${done ? '✓ Completed' : 'Complete Today'}
+                  </button>
+                  <button type="button" class="icon-btn" data-edit-habit="${h.id}" title="Edit">✎</button>
+                  <button type="button" class="icon-btn danger" data-del-habit="${h.id}" title="Delete">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const events = [];
+        state.transactions.forEach(t => events.push({ date: t.date, label: `Expense: ${t.title}`, meta: formatMoney(t.amount) }));
+        state.goalLedger.forEach(g => events.push({ date: g.date, label: `Goal ${g.type === 'deposit' ? 'Deposit' : 'Withdrawal'}: ${g.goalName}`, meta: formatMoney(g.amount) }));
+        state.habitLogs.forEach(l => events.push({ date: l.date, label: `Habit Completed: ${l.habitTitle}`, meta: 'Check-in' }));
+        events.sort((a, b) => b.date.localeCompare(a.date));
+
+        const histEl = document.getElementById('activityHistoryContainer');
+        if (events.length === 0) {
+          histEl.innerHTML = '<div style="font-size:0.85rem;color:var(--text-muted);">No historical activity recorded yet.</div>';
+        } else {
+          histEl.innerHTML = events.slice(0, 12).map(ev => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:0.84rem;gap:8px;">
+              <div>
+                <strong>${escapeHtml(ev.label)}</strong>
+                <div style="font-size:0.75rem;color:var(--text-muted);">${formatDisplayDate(ev.date)}</div>
+              </div>
+              <span class="badge">${ev.meta}</span>
+            </div>
+          `).join('');
+        }
+
+        const unlocked = [];
+        const locked = [];
+        ACHIEVEMENT_DEFS.forEach(def => {
+          if (state.achievements[def.id]) {
+            unlocked.push(Object.assign({}, def, { unlockedAt: state.achievements[def.id].unlockedAt }));
+          } else {
+            locked.push(def);
+          }
+        });
+
+        const achPct = Math.round((unlocked.length / ACHIEVEMENT_DEFS.length) * 100);
+        document.getElementById('achUnlockedCount').textContent = `${unlocked.length} / ${ACHIEVEMENT_DEFS.length}`;
+        document.getElementById('achPctMeta').textContent = `${achPct}% milestones earned`;
+        document.getElementById('achUnlockedBadge').textContent = `${unlocked.length} Earned`;
+        document.getElementById('achLockedBadge').textContent = `${locked.length} Locked`;
+
+        const uGrid = document.getElementById('unlockedAchievementsGrid');
+        const uEmpty = document.getElementById('unlockedAchievementsEmpty');
+        if (unlocked.length === 0) {
+          uGrid.innerHTML = '';
+          uEmpty.style.display = 'block';
+        } else {
+          uEmpty.style.display = 'none';
+          uGrid.innerHTML = unlocked.map(a => `
+            <div class="badge-card unlocked">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div class="badge-icon-box">★</div>
+                <span class="badge badge-success">Unlocked</span>
+              </div>
+              <strong>${a.title}</strong>
+              <p style="font-size:0.81rem;color:var(--text-muted);">${a.desc}</p>
+              <div style="font-size:0.74rem;color:var(--success);margin-top:auto;">Earned ${formatDisplayDate(a.unlockedAt.slice(0, 10))}</div>
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('lockedAchievementsGrid').innerHTML = locked.map(a => `
+          <div class="badge-card locked">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="badge-icon-box">◇</div>
+              <span class="badge">Locked</span>
+            </div>
+            <strong>${a.title}</strong>
+            <p style="font-size:0.81rem;color:var(--text-muted);">${a.desc}</p>
+            <div style="font-size:0.74rem;color:var(--dark-primary);margin-top:auto;">Unlock: ${a.condition}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderActiveView() {
+        const metrics = computeExpenseMetrics();
+        switch (state.activeView) {
+          case 'dashboard': renderDashboard(metrics); break;
+          case 'transactions': renderTransactions(); break;
+          case 'analytics': renderAnalytics(metrics); break;
+          case 'budget': renderBudgetView(metrics); break;
+          case 'goals': renderGoalsView(); break;
+          case 'achievements': renderAchievementsView(); break;
+        }
+      }
+
+      function renderAll() {
+        const cfg = CURRENCIES[state.settings.currency] || CURRENCIES.INR;
+        document.querySelectorAll('.currency-symbol-label').forEach(el => { el.textContent = cfg.symbol; });
+        document.getElementById('settingCurrency').value = state.settings.currency;
+        document.getElementById('settingDateFormat').value = state.settings.dateFormat;
+
+        document.getElementById('sidebarStreakSummary').textContent = `${state.streaks.current}-Day Active Streak`;
+        document.getElementById('sidebarGoalSummary').textContent = `${state.goals.length} Saving Goal${state.goals.length === 1 ? '' : 's'}`;
+
+        renderActiveView();
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportTransactionsCsv(list, filename) {
+        const headers = ['ID', 'Title', 'Amount', 'Category', 'Date', 'Payment Method', 'Notes'];
+        const rows = list.map(t => [
+          t.id,
+          `"${String(t.title).replace(/"/g, '""')}"`,
+          t.amount,
+          t.category,
+          t.date,
+          t.paymentMethod,
+          `"${String(t.notes || '').replace(/"/g, '""')}"`
+        ].join(','));
+        downloadFile(filename, [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+        showToast(`Exported ${list.length} transaction(s) to CSV.`, 'success');
+      }
+
+      function exportFullJsonBackup() {
+        const payload = {
+          app: 'FINORA',
+          schemaVersion: 2,
+          exportedAt: new Date().toISOString(),
+          data: {
+            transactions: state.transactions,
+            budget: state.budget,
+            settings: state.settings,
+            goals: state.goals,
+            goalLedger: state.goalLedger,
+            habits: state.habits,
+            habitLogs: state.habitLogs,
+            achievements: state.achievements,
+            streaks: state.streaks
+          }
+        };
+        downloadFile(`finora-backup-${getLocalDateStr()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+        showToast('Full JSON backup downloaded.', 'success');
+      }
+
+      function handleJsonRestore(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const data = parsed && parsed.data ? parsed.data : parsed;
+            if (!data || !Array.isArray(data.transactions)) {
+              throw new Error('Invalid FINORA backup file.');
+            }
+            state.transactions = data.transactions.filter(t => t && typeof t.title === 'string' && Number(t.amount) > 0);
+            if (data.budget && typeof data.budget.monthlyLimit === 'number') state.budget = data.budget;
+            if (data.settings) state.settings = Object.assign({}, state.settings, data.settings);
+            if (Array.isArray(data.goals)) state.goals = data.goals;
+            if (Array.isArray(data.goalLedger)) state.goalLedger = data.goalLedger;
+            if (Array.isArray(data.habits)) state.habits = data.habits;
+            if (Array.isArray(data.habitLogs)) state.habitLogs = data.habitLogs;
+            if (data.achievements && typeof data.achievements === 'object') state.achievements = data.achievements;
+
+            safeWrite(STORAGE_KEYS.TRANSACTIONS, state.transactions);
+            safeWrite(STORAGE_KEYS.BUDGET, state.budget);
+            safeWrite(STORAGE_KEYS.SETTINGS, state.settings);
+            safeWrite(STORAGE_KEYS.GOALS, state.goals);
+            safeWrite(STORAGE_KEYS.GOAL_LEDGER, state.goalLedger);
+            safeWrite(STORAGE_KEYS.HABITS, state.habits);
+            safeWrite(STORAGE_KEYS.HABIT_LOGS, state.habitLogs);
+            safeWrite(STORAGE_KEYS.ACHIEVEMENTS, state.achievements);
+
+            recomputeStreaksAndAchievements(false);
+            renderAll();
+            showToast('Backup restored successfully.', 'success');
+          } catch (err) {
+            showToast(`Restore failed: ${err.message}`, 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function init() {
+        const now = new Date();
+        document.getElementById('currentDateDisplay').textContent = now.toLocaleDateString('en-IN', {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        const catOptions = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+        document.getElementById('expCategory').innerHTML = catOptions;
+        document.getElementById('filterCategory').innerHTML = '<option value="ALL">All Categories</option>' + catOptions;
+
+        const payOptions = PAYMENT_METHODS.map(p => `<option value="${p}">${p}</option>`).join('');
+        document.getElementById('expPayment').innerHTML = payOptions;
+        document.getElementById('filterPayment').innerHTML = '<option value="ALL">All Payment Methods</option>' + payOptions;
+
+        document.getElementById('hamburgerBtn').addEventListener('click', openDrawer);
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+        document.addEventListener('click', e => {
+          const navBtn = e.target.closest('[data-nav]');
+          if (navBtn) {
+            e.preventDefault();
+            return switchView(navBtn.getAttribute('data-nav'));
+          }
+
+          if (e.target.closest('[data-open-expense-modal]')) {
+            e.preventDefault();
+            return openExpenseModal(null);
+          }
+
+          if (e.target.closest('[data-open-goal-modal]')) {
+            e.preventDefault();
+            return openGoalModal(null);
+          }
+
+          if (e.target.closest('[data-open-habit-modal]')) {
+            e.preventDefault();
+            return openHabitModal(null);
+          }
+
+          const closeModalBtn = e.target.closest('[data-close-modal]');
+          if (closeModalBtn) {
+            e.preventDefault();
+            return closeModal(closeModalBtn.getAttribute('data-close-modal'));
+          }
+
+          if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+            return closeModal(e.target.id);
+          }
+
+          const editTxBtn = e.target.closest('[data-edit-tx]');
+          if (editTxBtn) return openExpenseModal(editTxBtn.getAttribute('data-edit-tx'));
+
+          const delTxBtn = e.target.closest('[data-del-tx]');
+          if (delTxBtn) return deleteExpense(delTxBtn.getAttribute('data-del-tx'));
+
+          const goalTxBtn = e.target.closest('[data-goal-tx]');
+          if (goalTxBtn) {
+            const [gid, type] = goalTxBtn.getAttribute('data-goal-tx').split('|');
+            return openGoalTxModal(gid, type);
+          }
+
+          const editGoalBtn = e.target.closest('[data-edit-goal]');
+          if (editGoalBtn) return openGoalModal(editGoalBtn.getAttribute('data-edit-goal'));
+
+          const delGoalBtn = e.target.closest('[data-del-goal]');
+          if (delGoalBtn) return deleteGoal(delGoalBtn.getAttribute('data-del-goal'));
+
+          const presetHabitBtn = e.target.closest('[data-preset-habit]');
+          if (presetHabitBtn) {
+            const [title, desc, freq] = presetHabitBtn.getAttribute('data-preset-habit').split('|');
+            if (createHabitRecord(title, desc, freq)) {
+              showToast(`Added habit: ${title}`, 'success');
+              renderAll();
+            }
+            return;
+          }
+
+          const toggleHabitBtn = e.target.closest('[data-toggle-habit]');
+          if (toggleHabitBtn) return toggleHabitToday(toggleHabitBtn.getAttribute('data-toggle-habit'));
+
+          const editHabitBtn = e.target.closest('[data-edit-habit]');
+          if (editHabitBtn) return openHabitModal(editHabitBtn.getAttribute('data-edit-habit'));
+
+          const delHabitBtn = e.target.closest('[data-del-habit]');
+          if (delHabitBtn) return deleteHabit(delHabitBtn.getAttribute('data-del-habit'));
+        });
+
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+            closeDrawer();
+          }
+        });
+
+        document.getElementById('expenseForm').addEventListener('submit', handleExpenseSubmit);
+        document.getElementById('goalForm').addEventListener('submit', handleGoalSubmit);
+        document.getElementById('goalTxForm').addEventListener('submit', handleGoalTxSubmit);
+        document.getElementById('habitForm').addEventListener('submit', handleHabitSubmit);
+
+        document.getElementById('budgetForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const val = roundMoney(parseFloat(document.getElementById('budgetAmountInput').value));
+          if (isNaN(val) || val <= 0) {
+            document.getElementById('budgetError').textContent = 'Enter a valid monthly budget greater than zero.';
+            return;
+          }
+          document.getElementById('budgetError').textContent = '';
+          const nextBudget = { monthlyLimit: val };
+          if (!safeWrite(STORAGE_KEYS.BUDGET, nextBudget).ok) return;
+          state.budget = nextBudget;
+          recomputeStreaksAndAchievements(true);
+          showToast('Monthly budget saved.', 'success');
+          renderAll();
+        });
+
+        document.getElementById('confirmProceedBtn').addEventListener('click', () => {
+          closeModal('confirmModal');
+          if (typeof confirmCallback === 'function') {
+            const cb = confirmCallback;
+            confirmCallback = null;
+            cb();
+          }
+        });
+
+        let searchTimer = null;
+        document.getElementById('filterSearch').addEventListener('input', () => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => { state.visibleTxLimit = 50; renderTransactions(); }, 140);
+        });
+        ['filterCategory', 'filterPayment', 'filterMonth', 'filterYear', 'filterDateFrom', 'filterDateTo', 'sortBySelect'].forEach(id => {
+          document.getElementById(id).addEventListener('change', () => {
+            state.visibleTxLimit = 50;
+            renderTransactions();
+          });
+        });
+        document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+          document.getElementById('filterSearch').value = '';
+          document.getElementById('filterCategory').value = 'ALL';
+          document.getElementById('filterPayment').value = 'ALL';
+          document.getElementById('filterMonth').value = 'ALL';
+          document.getElementById('filterYear').value = 'ALL';
+          document.getElementById('filterDateFrom').value = '';
+          document.getElementById('filterDateTo').value = '';
+          document.getElementById('sortBySelect').value = 'newest';
+          state.visibleTxLimit = 50;
+          renderTransactions();
+        });
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+          state.visibleTxLimit += 50;
+          renderTransactions();
+        });
+
+        document.getElementById('settingCurrency').addEventListener('change', e => {
+          state.settings.currency = e.target.value;
+          safeWrite(STORAGE_KEYS.SETTINGS, state.settings);
+          renderAll();
+          showToast('Currency updated.', 'success');
+        });
+        document.getElementById('settingDateFormat').addEventListener('change', e => {
+          state.settings.dateFormat = e.target.value;
+          safeWrite(STORAGE_KEYS.SETTINGS, state.settings);
+          renderAll();
+          showToast('Date format updated.', 'success');
+        });
+        document.getElementById('exportAllCsvBtn').addEventListener('click', () => {
+          exportTransactionsCsv(state.transactions, `finora-expenses-${getLocalDateStr()}.csv`);
+        });
+        document.getElementById('exportFilteredCsvBtn').addEventListener('click', () => {
+          exportTransactionsCsv(getFilteredTransactions(), `finora-filtered-expenses-${getLocalDateStr()}.csv`);
+        });
+        document.getElementById('exportJsonBackupBtn').addEventListener('click', exportFullJsonBackup);
+        document.getElementById('importJsonInput').addEventListener('change', handleJsonRestore);
+        document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+          askConfirm('Clear All Transactions', 'Remove all saved expenses? Saving goals, habits, and settings will remain intact.', () => {
+            if (!safeWrite(STORAGE_KEYS.TRANSACTIONS, []).ok) return;
+            state.transactions = [];
+            recomputeStreaksAndAchievements(false);
+            renderAll();
+            showToast('All transactions cleared.', 'success');
+          });
+        });
+
+        document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+          document.getElementById('storageBanner').classList.remove('visible');
+        });
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (window.innerWidth > 1024) closeDrawer();
+            if (['dashboard', 'analytics'].includes(state.activeView)) {
+              renderActiveView();
+            }
+          }, 120);
+        });
+
+        window.addEventListener('storage', () => {
+          loadAllStorage();
+          renderAll();
+        });
+
+        loadAllStorage();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
